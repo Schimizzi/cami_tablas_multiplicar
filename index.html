@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 Las Tablas de Multiplicar de Camila 🌟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== PANTALLA DE BIENVENIDA ===== -->
+  <div id="pantalla-bienvenida" class="pantalla activa">
+    <div class="bienvenida-contenido">
+      <h1 class="titulo-principal">🌟 ¡Hola, Camila! 🌟</h1>
+      <p class="subtitulo">Vamos a jugar con las tablas de multiplicar</p>
+      <div class="personaje-bienvenida">
+        <div class="mascota">🦊</div>
+        <div class="burbuja-habla">
+          ¡Soy Zorro! Te voy a ayudar a convertirte en una campeona de las multiplicaciones. ¿Lista para jugar? 🎮✨
+        </div>
+      </div>
+      <button id="btn-empezar" class="boton-principal">🚀 ¡Empecemos!</button>
+    </div>
+  </div>
+
+  <!-- ===== MENÚ PRINCIPAL ===== -->
+  <div id="pantalla-menu" class="pantalla">
+    <header class="menu-header">
+      <h2>🎮 ¿Qué querés jugar?</h2>
+      <div class="stats-bar">
+        <span class="stat-item">⭐ <span id="estrellas-total">0</span></span>
+        <span class="stat-item">🏆 <span id="medallas-total">0</span></span>
+        <span class="stat-item">🔥 Racha: <span id="racha-actual">0</span></span>
+      </div>
+    </header>
+
+    <!-- Progreso de tablas -->
+    <section class="progreso-tablas">
+      <h3>📊 Mis Tablas</h3>
+      <div class="tablas-grid" id="tablas-progreso"></div>
+    </section>
+
+    <!-- Medallas -->
+    <section class="medallas-section">
+      <h3>🏅 Mis Medallas</h3>
+      <div class="medallas-grid" id="medallas-display"></div>
+    </section>
+
+    <!-- Tarjetas de juegos -->
+    <div class="juegos-grid" id="juegos-menu">
+      <div class="juego-card" data-juego="practica">
+        <div class="card-icono">📚</div>
+        <h3>Modo Práctica</h3>
+        <p>Elegí una tabla y practicá sin presión. ¡Acá no hay tiempo!</p>
+      </div>
+      <div class="juego-card" data-juego="quiz">
+        <div class="card-icono">🧠</div>
+        <h3>Quiz de Estrellas</h3>
+        <p>10 preguntas aleatorias. ¡Ganá estrellas y medallas!</p>
+      </div>
+      <div class="juego-card" data-juego="velocidad">
+        <div class="card-icono">⚡</div>
+        <h3>Carrera de Velocidad</h3>
+        <p>¡Respondé lo más rápido que puedas contra el reloj!</p>
+      </div>
+      <div class="juego-card" data-juego="memoria">
+        <div class="card-icono">🃏</div>
+        <h3>Juego de Memoria</h3>
+        <p>Encontrá las parejas: operación + resultado correcto.</p>
+      </div>
+    </div>
+
+    <!-- Botón volver -->
+    <button id="btn-volver-menu" class="boton-secundario">🏠 Volver al Inicio</button>
+  </div>
+
+  <!-- ===== MODO PRÁCTICA ===== -->
+  <div id="pantalla-practica" class="pantalla">
+    <header class="juego-header">
+      <button id="btn-volver-menu-1" class="boton-volver">⬅️ Menú</button>
+      <h2>📚 Modo Práctica</h2>
+    </header>
+
+    <!-- Selector de tabla -->
+    <div id="selector-tabla-practica" class="seccion-centrada">
+      <p class="consigna">Elegí una tabla para practicar:</p>
+      <div class="tablas-selector-grid" id="tablas-selector"></div>
+    </div>
+
+    <!-- Ejercicios de práctica -->
+    <div id="ejercicio-practica" class="seccion-centrada oculto">
+      <div class="practica-info">
+        <span class="tabla-actual-label">Tabla del <span id="nombre-tabla-actual"></span></span>
+        <span class="progreso-practica"><span id="practica-hechas">0</span>/<span id="practica-total">10</span></span>
+      </div>
+      <div class="pregunta-container">
+        <div class="pregunta-texto" id="pregunta-practica"></div>
+        <input type="number" id="respuesta-practica" class="respuesta-input grande" placeholder="?" autocomplete="off">
+        <button id="btn-verificar-practica" class="boton-verificar">✅ Verificar</button>
+      </div>
+      <div id="feedback-practica" class="feedback oculto"></div>
+    </div>
+  </div>
+
+  <!-- ===== MODO QUIZ ===== -->
+  <div id="pantalla-quiz" class="pantalla">
+    <header class="juego-header">
+      <button id="btn-volver-menu-2" class="boton-volver">⬅️ Menú</button>
+      <h2>🧠 Quiz de Estrellas</h2>
+    </header>
+
+    <!-- Selector de tablas para quiz -->
+    <div id="selector-tabla-quiz" class="seccion-centrada">
+      <p class="consigna">¿Qué tablas querés que incluya en el quiz?</p>
+      <div class="tablas-selector-grid" id="tablas-selector-quiz"></div>
+      <button id="btn-iniciar-quiz" class="boton-principal" disabled>🚀 ¡Iniciar Quiz!</button>
+    </div>
+
+    <!-- Ejercicios del quiz -->
+    <div id="ejercicio-quiz" class="seccion-centrada oculto">
+      <div class="practica-info">
+        <span>Pregunta <span id="quiz-numero">1</span>/10</span>
+        <span>⭐ <span id="quiz-puntos">0</span></span>
+      </div>
+      <div class="pregunta-container">
+        <div class="pregunta-texto" id="pregunta-quiz"></div>
+        <input type="number" id="respuesta-quiz" class="respuesta-input grande" placeholder="?" autocomplete="off">
+        <button id="btn-verificar-quiz" class="boton-verificar">✅ Verificar</button>
+      </div>
+      <div id="feedback-quiz" class="feedback oculto"></div>
+    </div>
+
+    <!-- Resultado del quiz -->
+    <div id="resultado-quiz" class="seccion-centrada oculto">
+      <h2 id="titulo-resultado-quiz"></h2>
+      <p id="mensaje-resultado-quiz"></p>
+      <div class="estrellas-resultado" id="estrellas-resultado"></div>
+      <p id="puntos-resultado-quiz"></p>
+      <button id="btn-jugar-deNuevo-quiz" class="boton-principal">🔄 ¡Jugar otra vez!</button>
+    </div>
+  </div>
+
+  <!-- ===== MODO VELOCIDAD ===== -->
+  <div id="pantalla-velocidad" class="pantalla">
+    <header class="juego-header">
+      <button id="btn-volver-menu-3" class="boton-volver">⬅️ Menú</button>
+      <h2>⚡ Carrera de Velocidad</h2>
+    </header>
+
+    <!-- Selector -->
+    <div id="selector-tabla-velocidad" class="seccion-centrada">
+      <p class="consigna">Elegí una tabla para la carrera:</p>
+      <div class="tablas-selector-grid" id="tablas-selector-velocidad"></div>
+    </div>
+
+    <!-- Cuenta regresiva -->
+    <div id="cuenta-regresiva" class="seccion-centrada oculto">
+      <div class="countdown-number" id="countdown-numero">3</div>
+      <p class="consigna">¡Preparada para la carrera!</p>
+    </div>
+
+    <!-- Ejercicios de velocidad -->
+    <div id="ejercicio-velocidad" class="seccion-centrada oculto">
+      <div class="practica-info">
+        <span>⏱️ <span id="tiempo-restante">60</span>s</span>
+        <span>✅ <span id="velocidad-aciertos">0</span></span>
+        <span>🔥 Mejor racha: <span id="mejor-racha-velocidad">0</span></span>
+      </div>
+      <div class="pregunta-container">
+        <div class="pregunta-texto" id="pregunta-velocidad"></div>
+        <input type="number" id="respuesta-velocidad" class="respuesta-input grande" placeholder="?" autocomplete="off">
+        <button id="btn-verificar-velocidad" class="boton-verificar">✅</button>
+      </div>
+    </div>
+
+    <!-- Resultado de velocidad -->
+    <div id="resultado-velocidad" class="seccion-centrada oculto">
+      <h2>⏰ ¡Tiempo!</h2>
+      <p id="mensaje-velocidad"></p>
+      <div class="stats-velocidad">
+        <div class="stat-card">
+          <span class="stat-numero" id="total-aciertos-velocidad">0</span>
+          <span class="stat-label">Respuestas correctas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-numero" id="mejor-racha-final-velocidad">0</span>
+          <span class="stat-label">Mejor racha 🔥</span>
+        </div>
+      </div>
+      <button id="btn-jugar-deNuevo-velocidad" class="boton-principal">🔄 ¡Jugar otra vez!</button>
+    </div>
+  </div>
+
+  <!-- ===== MODO MEMORIA ===== -->
+  <div id="pantalla-memoria" class="pantalla">
+    <header class="juego-header">
+      <button id="btn-volver-menu-4" class="boton-volver">⬅️ Menú</button>
+      <h2>🃏 Juego de Memoria</h2>
+    </header>
+
+    <!-- Selector -->
+    <div id="selector-tabla-memoria" class="seccion-centrada">
+      <p class="consigna">Elegí una tabla para el juego de memoria:</p>
+      <div class="tablas-selector-grid" id="tablas-selector-memoria"></div>
+    </div>
+
+    <!-- Tablero de memoria -->
+    <div id="tablero-memoria" class="seccion-centrada oculto">
+      <div class="practica-info">
+        <span>Parejas: <span id="memoria-parejas">0</span>/<span id="memoria-total-parejas">6</span></span>
+        <span>Intentos: <span id="memoria-intentos">0</span></span>
+      </div>
+      <div class="grid-memoria" id="grid-memoria"></div>
+    </div>
+
+    <!-- Resultado de memoria -->
+    <div id="resultado-memoria" class="seccion-centrada oculto">
+      <h2>🎉 ¡Completaste el juego!</h2>
+      <p id="mensaje-memoria"></p>
+      <button id="btn-jugar-deNuevo-memoria" class="boton-principal">🔄 ¡Jugar otra vez!</button>
+    </div>
+  </div>
+
+  <!-- ===== CONFETTI OVERLAY ===== -->
+  <div id="confetti-overlay" class="oculto"></div>
+
+  <!-- ===== MODAL DE MEDALLA ===== -->
+  <div id="modal-medalla" class="modal oculto">
+    <div class="modal-contenido">
+      <div class="medalla-desbloqueada-icono" id="medalla-icono">🏅</div>
+      <h2 id="medalla-titulo">¡Nueva Medalla!</h2>
+      <p id="medalla-nombre"></p>
+      <button id="btn-cerrar-medalla" class="boton-principal">¡Genial! 🎉</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
